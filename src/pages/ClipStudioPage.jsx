@@ -3,6 +3,7 @@ import { Scissors, RefreshCw, Server } from 'lucide-react';
 import {
   clipStudioApi,
   getBackendBaseUrl,
+  isRemoteHostWithoutBackend,
   setBackendBaseUrl,
 } from '../services/clipStudioApi';
 import ImportPanel from '../components/clip-studio/ImportPanel';
@@ -19,7 +20,7 @@ export default function ClipStudioPage({ onNotify }) {
   const [health, setHealth] = useState(null);
   const [backendOffline, setBackendOffline] = useState(false);
   const [backendUrlInput, setBackendUrlInput] = useState(() => getBackendBaseUrl());
-  const [showServerConfig, setShowServerConfig] = useState(false);
+  const [showServerConfig, setShowServerConfig] = useState(() => isRemoteHostWithoutBackend());
 
   const [videos, setVideos] = useState([]);
   const [selectedVideo, setSelectedVideo] = useState(null);
@@ -260,23 +261,28 @@ export default function ClipStudioPage({ onNotify }) {
           onClick={() => setShowServerConfig((v) => !v)}
         >
           <Server size={15} />
-          <span>Serviço Python local</span>
+          <span>Servidor Python</span>
         </button>
       </header>
 
       <div className="clip-studio-stack">
-        {/* Local Processing Service Banner */}
+        {/* Local or Remote Processing Service Banner */}
         <div className={`clip-engine-banner ${backendOffline ? 'offline' : ''}`}>
           <div className="clip-engine-info">
             <span className="clip-engine-dot" />
             {backendOffline ? (
               <span>
-                <strong>Motor Python local desconectado.</strong> Inicie o serviço na máquina do operador com{' '}
-                <code>uvicorn main:app --port 8000</code> na pasta <code>backend/</code>.
+                <strong>Motor Python desconectado.</strong>{' '}
+                {isRemoteHostWithoutBackend() ? (
+                  <>Informe abaixo a URL do servidor Python (Render, Railway ou Túnel Cloudflare) para cortar de qualquer lugar.</>
+                ) : (
+                  <>Inicie o serviço com <code>uvicorn main:app --port 8000</code> na pasta <code>backend/</code> ou conecte um servidor remoto.</>
+                )}
               </span>
             ) : (
               <span>
-                <strong>Motor local ativo:</strong> FFmpeg {caps?.ffmpeg_available ? 'OK' : 'ausente'} · faster-whisper{' '}
+                <strong>Motor ativo{getBackendBaseUrl() ? ` (${getBackendBaseUrl()})` : ' (local)'}:</strong> FFmpeg{' '}
+                {caps?.ffmpeg_available ? 'OK' : 'ausente'} · faster-whisper{' '}
                 {caps?.faster_whisper_available ? 'OK' : 'ausente'} ·{' '}
                 {caps?.cuda_available ? 'GPU CUDA disponível' : 'CPU pronta'} · Live Mode pronto na arquitetura
               </span>
@@ -292,7 +298,7 @@ export default function ClipStudioPage({ onNotify }) {
         {showServerConfig && (
           <div className="clip-panel-card" style={{ padding: 16 }}>
             <label className="form-group-label" htmlFor="clip-backend-url-input">
-              URL do serviço Python local (opcional — vazio usa o proxy local padrão)
+              URL do motor Python (Render, Railway, VPS, Túnel Cloudflare ou vazio para proxy local)
             </label>
             <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
               <input
@@ -302,7 +308,7 @@ export default function ClipStudioPage({ onNotify }) {
                 style={{ flex: '1 1 260px' }}
                 value={backendUrlInput}
                 onChange={(e) => setBackendUrlInput(e.target.value)}
-                placeholder="http://127.0.0.1:8000"
+                placeholder="https://seu-backend.onrender.com"
               />
               <button
                 type="button"

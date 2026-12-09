@@ -2,6 +2,13 @@ const BASE_STORAGE_KEY = 'matchdayai_clip_backend_url';
 
 export function getBackendBaseUrl() {
   try {
+    const params = new URLSearchParams(window.location.search);
+    const fromQuery = params.get('backend');
+    if (fromQuery && fromQuery.trim()) {
+      const normalized = fromQuery.trim().replace(/\/+$/, '');
+      localStorage.setItem(BASE_STORAGE_KEY, normalized);
+      return normalized;
+    }
     const saved = localStorage.getItem(BASE_STORAGE_KEY);
     if (saved && saved.trim()) {
       return saved.trim().replace(/\/+$/, '');
@@ -9,6 +16,13 @@ export function getBackendBaseUrl() {
   } catch {}
   const envUrl = import.meta.env.VITE_CLIP_STUDIO_API;
   return envUrl ? String(envUrl).trim().replace(/\/+$/, '') : '';
+}
+
+export function isRemoteHostWithoutBackend() {
+  if (typeof window === 'undefined') return false;
+  const host = window.location.hostname;
+  const isLocal = host === 'localhost' || host === '127.0.0.1';
+  return !isLocal && !getBackendBaseUrl();
 }
 
 export function setBackendBaseUrl(url) {
@@ -29,6 +43,11 @@ export function resolveMediaUrl(path) {
 }
 
 async function request(path, options = {}) {
+  if (isRemoteHostWithoutBackend()) {
+    throw new Error(
+      'URL do servidor Python remoto não configurada. Clique em "Serviço Python local" e informe a URL do seu backend (Render, Railway ou Túnel).'
+    );
+  }
   const base = getBackendBaseUrl();
   const res = await fetch(`${base}${path}`, options);
   const contentType = res.headers.get('content-type') || '';
@@ -36,6 +55,9 @@ async function request(path, options = {}) {
   if (!res.ok) {
     const detail = data?.detail || `Erro na requisição (${res.status}).`;
     throw new Error(detail);
+  }
+  if (!contentType.includes('application/json') && !res.headers.get('content-type')?.includes('video/')) {
+    throw new Error('Servidor Python indisponível ou URL incorreta.');
   }
   return data;
 }

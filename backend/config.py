@@ -7,7 +7,7 @@ from dotenv import load_dotenv
 BASE_DIR = Path(__file__).resolve().parent
 load_dotenv(BASE_DIR / ".env")
 load_dotenv(BASE_DIR.parent / ".env")
-STORAGE_DIR = BASE_DIR / "storage"
+STORAGE_DIR = Path(os.getenv("CLIP_STUDIO_STORAGE_DIR", str(BASE_DIR / "storage"))).resolve()
 UPLOADS_DIR = STORAGE_DIR / "uploads"
 AUDIO_DIR = STORAGE_DIR / "audio"
 CLIPS_DIR = STORAGE_DIR / "clips"

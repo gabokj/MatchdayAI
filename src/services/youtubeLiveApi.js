@@ -1,4 +1,4 @@
-import { getBackendBaseUrl } from './clipStudioApi';
+import { getBackendBaseUrl, isRemoteHostWithoutBackend } from './clipStudioApi';
 
 export class YouTubeApiError extends Error {
   constructor(message, { status = 400, code = 'YOUTUBE_ERROR', activePoll = null } = {}) {
@@ -10,19 +10,31 @@ export class YouTubeApiError extends Error {
 }
 
 async function ytRequest(path, options = {}) {
+  if (isRemoteHostWithoutBackend()) {
+    throw new YouTubeApiError(
+      'Backend remoto não configurado. Informe a URL do servidor Python na barra acima.',
+      { status: 503, code: 'BACKEND_OFFLINE' }
+    );
+  }
   const base = getBackendBaseUrl();
   let res;
   try {
     res = await fetch(`${base}${path}`, options);
   } catch {
     throw new YouTubeApiError(
-      'Serviço local do Matchday AI desconectado. Inicie o backend Python na porta 8000.',
+      'Serviço Python desconectado. Inicie o backend ou verifique a URL configurada.',
       { status: 503, code: 'BACKEND_OFFLINE' }
     );
   }
 
   const contentType = res.headers.get('content-type') || '';
-  const data = contentType.includes('application/json') ? await res.json() : null;
+  if (!contentType.includes('application/json')) {
+    throw new YouTubeApiError(
+      'Resposta inválida do servidor (verifique a URL do backend Python).',
+      { status: res.status || 503, code: 'BACKEND_OFFLINE' }
+    );
+  }
+  const data = await res.json();
 
   if (!res.ok) {
     throw new YouTubeApiError(
@@ -39,8 +51,12 @@ async function ytRequest(path, options = {}) {
 
 export const youtubeLiveApi = {
   getStatus: () => ytRequest('/api/youtube/status'),
-  startOAuth: (operatorName = 'Operador Matchday') =>
-    ytRequest(`/api/youtube/oauth/start?operator_name=${encodeURIComponent(operatorName)}`),
+  startOAuth: (operatorName = 'Operador Matchday') => {
+    const frontendUrl = typeof window !== 'undefined' ? window.location.origin : '';
+    return ytRequest(
+      `/api/youtube/oauth/start?operator_name=${encodeURIComponent(operatorName)}&frontend_url=${encodeURIComponent(frontendUrl)}`
+    );
+  },
   disconnect: () =>
     ytRequest('/api/youtube/disconnect', { method: 'POST' }),
   selectChannel: (channelId) =>

@@ -5,7 +5,7 @@ import re
 import shutil
 import uuid
 
-from fastapi import FastAPI, File, HTTPException, Query, UploadFile
+from fastapi import FastAPI, File, HTTPException, Query, Request, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, HTMLResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
@@ -377,6 +377,11 @@ def _run_processing_pipeline(job_id: str) -> None:
                 audio_path.unlink()
             except Exception:
                 pass
+
+
+@app.get("/")
+def root_health():
+    return {"ok": True, "service": "Matchday AI — Clip Studio & YouTube Live Backend"}
 
 
 @app.get("/api/clip-studio/health")
@@ -876,9 +881,27 @@ def api_youtube_status():
 
 
 @app.get("/api/youtube/oauth/start")
-def api_youtube_oauth_start(operator_name: str = Query(default="Operador Matchday")):
+def api_youtube_oauth_start(
+    request: Request,
+    operator_name: str = Query(default="Operador Matchday"),
+    frontend_url: Optional[str] = Query(default=None),
+):
     try:
-        auth_url = build_oauth_authorization_url(operator_name=operator_name)
+        origin = frontend_url or request.headers.get("origin") or None
+        cfg = get_youtube_oauth_config()
+        # If YOUTUBE_REDIRECT_URI isn't explicitly overridden from default localhost while backend is accessed remotely,
+        # derive callback URL from request host (honoring reverse proxy X-Forwarded-Proto if present).
+        redirect_uri = cfg["redirect_uri"]
+        if redirect_uri.startswith("http://127.0.0.1:8000") and request.url.hostname not in ("127.0.0.1", "localhost"):
+            proto = request.headers.get("x-forwarded-proto") or request.url.scheme
+            host = request.headers.get("x-forwarded-host") or request.headers.get("host") or request.url.netloc
+            redirect_uri = f"{proto}://{host}/api/youtube/oauth/callback"
+
+        auth_url = build_oauth_authorization_url(
+            operator_name=operator_name,
+            frontend_url=origin,
+            redirect_uri=redirect_uri,
+        )
         return {"auth_url": auth_url}
     except YouTubeIntegrationError as exc:
         return _yt_error_response(exc)
@@ -910,6 +933,7 @@ def api_youtube_oauth_callback(
 
     try:
         status = complete_oauth_callback(code=code, state=state)
+        return_url = status.get("frontend_url") or frontend_url
         channel_title = (status.get("selected_channel_title") or "Canal conectado").replace("'", "\\'")
         html = f"""<!doctype html><html lang="pt-BR"><body style="font-family:Inter,sans-serif;padding:40px;text-align:center;color:#111315;">
         <h2 style="color:#16A34A;">YouTube conectado com sucesso!</h2>
@@ -921,7 +945,7 @@ def api_youtube_oauth_callback(
             setTimeout(() => window.close(), 600);
           }}
         </script>
-        <a href="{frontend_url}" style="display:inline-block;margin-top:16px;padding:10px 18px;background:#16A34A;color:#fff;border-radius:10px;text-decoration:none;">Voltar ao Matchday AI</a>
+        <a href="{return_url}" style="display:inline-block;margin-top:16px;padding:10px 18px;background:#16A34A;color:#fff;border-radius:10px;text-decoration:none;">Voltar ao Matchday AI</a>
         </body></html>"""
         return HTMLResponse(content=html, status_code=200)
     except YouTubeIntegrationError as exc:

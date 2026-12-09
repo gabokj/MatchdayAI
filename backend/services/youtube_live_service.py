@@ -189,7 +189,11 @@ def validate_and_adapt_poll(
 # 2. OAuth 2.0 Flow & Token Lifecycle
 # =========================================================
 
-def build_oauth_authorization_url(operator_name: str = "Operador Matchday") -> str:
+def build_oauth_authorization_url(
+    operator_name: str = "Operador Matchday",
+    frontend_url: Optional[str] = None,
+    redirect_uri: Optional[str] = None,
+) -> str:
     cfg = get_youtube_oauth_config()
     if not cfg["configured"]:
         raise YouTubeIntegrationError(
@@ -199,6 +203,9 @@ def build_oauth_authorization_url(operator_name: str = "Operador Matchday") -> s
             code="OAUTH_NOT_CONFIGURED",
         )
 
+    effective_redirect = redirect_uri or cfg["redirect_uri"]
+    effective_frontend = frontend_url or cfg["frontend_url"]
+
     state = secrets.token_urlsafe(24)
     with _STATE_LOCK:
         # Clean up stale states older than 15 minutes
@@ -206,11 +213,16 @@ def build_oauth_authorization_url(operator_name: str = "Operador Matchday") -> s
         expired = [k for k, v in _OAUTH_STATES.items() if now_ts - v["ts"] > 900]
         for k in expired:
             _OAUTH_STATES.pop(k, None)
-        _OAUTH_STATES[state] = {"ts": now_ts, "operator_name": operator_name}
+        _OAUTH_STATES[state] = {
+            "ts": now_ts,
+            "operator_name": operator_name,
+            "frontend_url": effective_frontend,
+            "redirect_uri": effective_redirect,
+        }
 
     params = {
         "client_id": cfg["client_id"],
-        "redirect_uri": cfg["redirect_uri"],
+        "redirect_uri": effective_redirect,
         "response_type": "code",
         "scope": " ".join(YOUTUBE_OAUTH_SCOPES),
         "access_type": "offline",
@@ -291,13 +303,16 @@ def complete_oauth_callback(code: str, state: str) -> dict[str, Any]:
             code="OAUTH_NOT_CONFIGURED",
         )
 
+    effective_redirect = state_entry.get("redirect_uri") or cfg["redirect_uri"]
+    effective_frontend = state_entry.get("frontend_url") or cfg["frontend_url"]
+
     token_resp = requests.post(
         GOOGLE_TOKEN_URL,
         data={
             "code": code,
             "client_id": cfg["client_id"],
             "client_secret": cfg["client_secret"],
-            "redirect_uri": cfg["redirect_uri"],
+            "redirect_uri": effective_redirect,
             "grant_type": "authorization_code",
         },
         timeout=20,
@@ -359,7 +374,9 @@ def complete_oauth_callback(code: str, state: str) -> dict[str, Any]:
     except Exception as exc:
         logger.info("Initial broadcast discovery notice: %s", exc)
 
-    return get_public_youtube_status()
+    status_public = get_public_youtube_status()
+    status_public["frontend_url"] = effective_frontend
+    return status_public
 
 
 def _refresh_access_token(conn: dict[str, Any]) -> str:
@@ -538,7 +555,9 @@ def disconnect_youtube() -> dict[str, Any]:
         except Exception:
             pass
     delete_youtube_connection()
-    return get_public_youtube_status()
+    status_public = get_public_youtube_status()
+    status_public["frontend_url"] = effective_frontend
+    return status_public
 
 
 # =========================================================
@@ -682,7 +701,9 @@ def select_broadcast(
     if match_label is not None:
         fields["match_label"] = match_label
     update_youtube_connection(**fields)
-    return get_public_youtube_status()
+    status_public = get_public_youtube_status()
+    status_public["frontend_url"] = effective_frontend
+    return status_public
 
 
 def update_match_association(match_label: str) -> dict[str, Any]:
@@ -690,7 +711,9 @@ def update_match_association(match_label: str) -> dict[str, Any]:
     if not conn:
         raise YouTubeIntegrationError("Nenhuma conta conectada.", status_code=401)
     update_youtube_connection(match_label=match_label.strip())
-    return get_public_youtube_status()
+    status_public = get_public_youtube_status()
+    status_public["frontend_url"] = effective_frontend
+    return status_public
 
 
 def get_public_youtube_status() -> dict[str, Any]:

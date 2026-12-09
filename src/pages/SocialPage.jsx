@@ -386,6 +386,10 @@ export default function SocialPage({
         onRefreshBroadcasts={handleRefreshBroadcasts}
         onSelectBroadcast={handleSelectBroadcast}
         onUpdateMatchLabel={handleUpdateMatchLabel}
+        onBackendUrlUpdated={() => {
+          onNotify('Servidor atualizado. Verificando YouTube Live...');
+          loadYouTubeStatus();
+        }}
         onEndPollFromHistory={(item) =>
           setEndConfirmModal({
             postId: item.poll_id,

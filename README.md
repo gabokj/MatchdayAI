@@ -6,3 +6,5 @@ Plataforma de inteligência artificial para entretenimento esportivo (**Matchday
 - [Design System Oficial](docs/DESIGN_SYSTEM.md)
 - [Clip Studio — Instalação e Operação](docs/CLIP_STUDIO_SETUP.md)
 - [YouTube Live Polls — Configuração OAuth 2.0](docs/YOUTUBE_LIVE_POLLS_SETUP.md)
+- [Deploy na Vercel + Backend Remoto](docs/DEPLOY_VERCEL_E_REMOTO.md)
+

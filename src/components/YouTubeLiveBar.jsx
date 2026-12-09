@@ -8,8 +8,10 @@ import {
   AlertTriangle,
   CheckCircle2,
   Link2,
+  Server,
 } from 'lucide-react';
 import YouTubeIcon from './YouTubeIcon';
+import { getBackendBaseUrl, setBackendBaseUrl } from '../services/clipStudioApi';
 
 export default function YouTubeLiveBar({
   ytStatus,
@@ -24,10 +26,13 @@ export default function YouTubeLiveBar({
   onSelectBroadcast,
   onUpdateMatchLabel,
   onEndPollFromHistory,
+  onBackendUrlUpdated,
 }) {
   const [historyOpen, setHistoryOpen] = useState(false);
   const [matchInput, setMatchInput] = useState(ytStatus?.match_label || '');
   const [editingMatch, setEditingMatch] = useState(false);
+  const [serverOpen, setServerOpen] = useState(false);
+  const [serverUrl, setServerUrl] = useState(() => getBackendBaseUrl());
 
   const isConnected = Boolean(ytStatus?.connected);
   const isExpired = ytStatus?.status === 'expired';
@@ -192,8 +197,43 @@ export default function YouTubeLiveBar({
               <History size={13} />
               <span>Histórico ({history.length})</span>
             </button>
+
+            <button
+              type="button"
+              className="btn-ghost"
+              style={{ padding: '6px 10px', fontSize: 12.5 }}
+              onClick={() => setServerOpen((v) => !v)}
+              title="Configurar URL do servidor Python"
+            >
+              <Server size={13} />
+              <span>Servidor</span>
+            </button>
           </div>
         </div>
+
+        {serverOpen && (
+          <form
+            style={{ display: 'flex', gap: 8, marginTop: 10, flexWrap: 'wrap' }}
+            onSubmit={(e) => {
+              e.preventDefault();
+              setBackendBaseUrl(serverUrl);
+              setServerOpen(false);
+              if (onBackendUrlUpdated) onBackendUrlUpdated();
+            }}
+          >
+            <input
+              type="url"
+              className="input-field"
+              style={{ flex: '1 1 240px', padding: '7px 12px', fontSize: 13 }}
+              value={serverUrl}
+              onChange={(e) => setServerUrl(e.target.value)}
+              placeholder="https://seu-backend.onrender.com (ou vazio para local)"
+            />
+            <button type="submit" className="btn-primary" style={{ padding: '7px 14px', fontSize: 12.5 }}>
+              Conectar servidor
+            </button>
+          </form>
+        )}
 
         {editingMatch && isConnected && (
           <form

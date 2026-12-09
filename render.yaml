@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: matchday-ai-backend
+    runtime: docker
+    rootDir: backend
+    dockerfilePath: ./Dockerfile
+    plan: standard
+    healthCheckPath: /api/clip-studio/health
+    disk:
+      name: clip-studio-storage
+      mountPath: /app/storage
+      sizeGB: 20
+    envVars:
+      - key: YOUTUBE_CLIENT_ID
+        sync: false
+      - key: YOUTUBE_CLIENT_SECRET
+        sync: false
+      - key: YOUTUBE_REDIRECT_URI
+        sync: false
+      - key: FRONTEND_URL
+        sync: false
