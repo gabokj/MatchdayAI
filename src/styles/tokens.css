@@ -1,0 +1,127 @@
+:root {
+  /* Core Palette — Matchday AI (Mascot Green, Carbon Black & White) */
+  --bg-primary: #FFFFFF;
+  --bg-secondary: #FAFAFC;
+  --bg-tertiary: #F4F5F7;
+  --bg-hover: #F0FDF4;
+
+  /* Primary Brand Green (kept under legacy var names + semantic aliases for consistency) */
+  --purple-500: #22C55E;
+  --purple-600: #16A34A;
+  --purple-400: #4ADE80;
+  --purple-300: #86EFAC;
+  --purple-100: #DCFCE7;
+  --purple-50: #F0FDF4;
+
+  /* Secondary Mascot Accent (Carbon Black & Lime Highlight) */
+  --pink-500: #15803D;
+  --pink-400: #4ADE80;
+  --pink-100: #DCFCE7;
+  --pink-50: #F0FDF4;
+
+  --carbon-900: #111315;
+  --carbon-800: #1C1F23;
+
+  --text-primary: #111315;
+  --text-secondary: #52525B;
+  --text-muted: #94A3B8;
+
+  --border-color: #E6E8EC;
+  --border-hover: #CBD5E1;
+  --border-focus: #22C55E;
+
+  --success: #16A34A;
+  --success-bg: #F0FDF4;
+  --warning: #F59E0B;
+  --warning-bg: #FFFBEB;
+  --danger: #EF4444;
+  --danger-bg: #FEF2F2;
+
+  /* Gradients */
+  --gradient-brand: linear-gradient(135deg, #111315 0%, #16A34A 68%, #22C55E 100%);
+  --gradient-green: linear-gradient(135deg, #16A34A 0%, #22C55E 55%, #4ADE80 100%);
+  --gradient-text: linear-gradient(90deg, #15803D 0%, #22C55E 58%, #4ADE80 100%);
+  --gradient-soft: linear-gradient(135deg, rgba(34, 197, 94, 0.09) 0%, rgba(17, 19, 21, 0.04) 100%);
+
+  /* Shadows — ultra-subtle, SaaS AI aesthetic */
+  --shadow-xs: 0 1px 2px rgba(17, 19, 21, 0.03);
+  --shadow-sm: 0 2px 8px rgba(17, 19, 21, 0.05), 0 1px 2px rgba(17, 19, 21, 0.02);
+  --shadow-md: 0 8px 24px rgba(17, 19, 21, 0.07), 0 2px 6px rgba(17, 19, 21, 0.03);
+  --shadow-composer: 0 10px 34px rgba(34, 197, 94, 0.09), 0 2px 8px rgba(17, 19, 21, 0.04);
+  --shadow-modal: 0 24px 64px rgba(17, 19, 21, 0.16), 0 4px 16px rgba(17, 19, 21, 0.06);
+
+  /* Radii */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 22px;
+  --radius-full: 9999px;
+
+  /* Typography */
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Layout */
+  --sidebar-width: 64px;
+  --topbar-height: 58px;
+  --transition-fast: 150ms cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-base: 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Compact density preference */
+[data-density="compact"] {
+  --topbar-height: 52px;
+}
+
+@keyframes orbFloat {
+  0%, 100% {
+    transform: translateY(0px) scale(1);
+  }
+  50% {
+    transform: translateY(-7px) scale(1.02);
+  }
+}
+
+@keyframes orbPulse {
+  0%, 100% {
+    opacity: 0.52;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scale(1.08);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes modalIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes dotBounce {
+  0%, 80%, 100% {
+    transform: scale(0.6);
+    opacity: 0.4;
+  }
+  40% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}

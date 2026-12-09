@@ -1,0 +1,26 @@
+# Dependencies & environments
+node_modules/
+backend/.venv/
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+
+# Build output
+dist/
+build/
+
+# Environment secrets
+.env
+.env.local
+backend/.env
+
+# Local media storage & SQLite database
+backend/storage/
+*.db
+*.db-shm
+*.db-wal
+
+# OS / Editor
+.DS_Store
+Thumbs.db

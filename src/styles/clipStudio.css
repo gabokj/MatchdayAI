@@ -1,0 +1,628 @@
+/* =========================================================
+   CLIP STUDIO — CORTES INTELIGENTES (DESIGN_SYSTEM.md)
+   ========================================================= */
+
+.clip-studio-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.clip-engine-banner {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 14px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.clip-engine-banner.offline {
+  border-color: rgba(239, 68, 68, 0.3);
+  background: var(--danger-bg);
+}
+
+.clip-engine-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.clip-engine-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--purple-500);
+  flex-shrink: 0;
+}
+
+.clip-engine-banner.offline .clip-engine-dot {
+  background: var(--danger);
+}
+
+.clip-top-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+.clip-panel-card {
+  background: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-xl);
+  padding: 22px;
+  box-shadow: var(--shadow-xs);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-width: 0;
+}
+
+.clip-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.clip-panel-title {
+  font-family: var(--font-display);
+  font-size: 16.5px;
+  font-weight: 700;
+  color: var(--text-primary);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Dropzone */
+.clip-dropzone {
+  border: 1.5px dashed var(--border-hover);
+  border-radius: var(--radius-lg);
+  background: var(--bg-secondary);
+  padding: 28px 20px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  transition: border-color var(--transition-fast), background var(--transition-fast);
+}
+
+.clip-dropzone:hover,
+.clip-dropzone.dragging {
+  border-color: var(--purple-500);
+  background: var(--purple-50);
+}
+
+.clip-dropzone-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-md);
+  background: var(--purple-50);
+  color: var(--purple-600);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.clip-dropzone h3 {
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.clip-dropzone p {
+  font-size: 12.5px;
+  color: var(--text-secondary);
+}
+
+/* Selected Video Card */
+.clip-selected-video {
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  background: var(--bg-secondary);
+  padding: 14px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.clip-thumb-box {
+  width: 112px;
+  height: 68px;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: var(--carbon-900);
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--purple-400);
+}
+
+.clip-thumb-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.clip-video-meta {
+  flex: 1;
+  min-width: 0;
+}
+
+.clip-video-name {
+  font-family: var(--font-display);
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.clip-video-sub {
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin-top: 3px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.clip-saved-videos {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.clip-saved-video-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-color);
+  background: var(--bg-primary);
+  cursor: pointer;
+  transition: border-color var(--transition-fast), background var(--transition-fast);
+}
+
+.clip-saved-video-row:hover {
+  border-color: var(--purple-300);
+  background: var(--bg-secondary);
+}
+
+.clip-saved-video-row.active {
+  border-color: var(--purple-500);
+  background: var(--purple-50);
+}
+
+/* YouTube preview */
+.yt-preview-box {
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 14px;
+  background: var(--bg-secondary);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.yt-compat-alert {
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  font-size: 12.5px;
+  line-height: 1.5;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.yt-compat-alert.ok {
+  background: var(--success-bg);
+  color: var(--success);
+  border: 1px solid rgba(34, 197, 94, 0.25);
+}
+
+.yt-compat-alert.blocked {
+  background: var(--danger-bg);
+  color: var(--danger);
+  border: 1px solid rgba(239, 68, 68, 0.25);
+}
+
+/* Config Form Rows */
+.clip-inline-row {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.clip-custom-kw-row {
+  display: flex;
+  gap: 8px;
+}
+
+/* Processing Pipeline Panel */
+.clip-pipeline-card {
+  background: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-xl);
+  padding: 20px 22px;
+  box-shadow: var(--shadow-xs);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.clip-steps-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.clip-step-pill {
+  padding: 9px 11px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-color);
+  background: var(--bg-secondary);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  transition: all var(--transition-fast);
+}
+
+.clip-step-pill.done {
+  background: var(--purple-50);
+  border-color: rgba(34, 197, 94, 0.26);
+  color: var(--purple-600);
+}
+
+.clip-step-pill.current {
+  background: var(--carbon-900);
+  border-color: var(--carbon-900);
+  color: #FFFFFF;
+}
+
+.clip-step-pill.error {
+  background: var(--danger-bg);
+  border-color: rgba(239, 68, 68, 0.35);
+  color: var(--danger);
+}
+
+.clip-progress-track {
+  width: 100%;
+  height: 7px;
+  border-radius: var(--radius-full);
+  background: var(--bg-tertiary);
+  overflow: hidden;
+  position: relative;
+}
+
+.clip-progress-fill {
+  height: 100%;
+  border-radius: var(--radius-full);
+  background: var(--gradient-green);
+  transition: width 240ms ease-out;
+}
+
+@keyframes clipIndeterminate {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(260%);
+  }
+}
+
+.clip-progress-indeterminate {
+  width: 38%;
+  height: 100%;
+  border-radius: var(--radius-full);
+  background: var(--gradient-green);
+  animation: clipIndeterminate 1.35s ease-in-out infinite;
+}
+
+/* Workspace: Player + Visual Transcript */
+.clip-workspace-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+.clip-video-player-wrap {
+  width: 100%;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--carbon-900);
+  aspect-ratio: 16 / 9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.clip-video-player-wrap video {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+}
+
+.transcript-list {
+  max-height: 360px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-right: 4px;
+}
+
+.transcript-row {
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-color);
+  background: var(--bg-secondary);
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  cursor: pointer;
+  transition: border-color var(--transition-fast), background var(--transition-fast);
+}
+
+.transcript-row:hover {
+  border-color: var(--purple-300);
+  background: var(--bg-primary);
+}
+
+.transcript-row.active {
+  border-color: var(--purple-500);
+  background: var(--purple-50);
+}
+
+.transcript-ts {
+  font-family: monospace;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--purple-600);
+  background: var(--purple-50);
+  border: 1px solid rgba(34, 197, 94, 0.22);
+  padding: 2px 7px;
+  border-radius: 6px;
+  flex-shrink: 0;
+}
+
+.transcript-text {
+  font-size: 13px;
+  color: var(--text-primary);
+  line-height: 1.45;
+  flex: 1;
+}
+
+.transcript-manual-bar {
+  border-top: 1px solid var(--border-color);
+  padding-top: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Moments & Library Cards */
+.clip-results-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.clip-moment-card {
+  background: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-xs);
+  display: flex;
+  flex-direction: column;
+  transition: border-color var(--transition-base), box-shadow var(--transition-base), transform var(--transition-base);
+}
+
+.clip-moment-card:hover {
+  border-color: var(--purple-300);
+  box-shadow: var(--shadow-sm);
+  transform: translateY(-2px);
+}
+
+.clip-moment-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: var(--carbon-900);
+  overflow: hidden;
+}
+
+.clip-moment-media img,
+.clip-moment-media video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.clip-duration-tag {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  background: rgba(17, 19, 21, 0.85);
+  color: #FFFFFF;
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: var(--radius-sm);
+}
+
+.clip-moment-body {
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+}
+
+.clip-moment-title {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.3;
+}
+
+.clip-moment-excerpt {
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  background: var(--bg-secondary);
+  border-left: 3px solid var(--purple-500);
+  padding: 8px 11px;
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+}
+
+.clip-moment-actions {
+  padding: 11px 16px;
+  border-top: 1px solid var(--border-color);
+  background: var(--bg-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+/* Visual Timeline Editor */
+.clip-timeline-box {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.clip-timeline-track {
+  position: relative;
+  height: 14px;
+  background: var(--bg-tertiary);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+  border: 1px solid var(--border-color);
+}
+
+.clip-timeline-window {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background: var(--gradient-green);
+  border-radius: var(--radius-full);
+}
+
+/* Framing Preview in Export Modal */
+.export-framing-stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+}
+
+.export-framing-frame {
+  position: relative;
+  background: var(--carbon-900);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 2px solid var(--purple-500);
+  box-shadow: var(--shadow-sm);
+}
+
+.export-framing-frame.ratio-16-9 {
+  width: 100%;
+  max-width: 380px;
+  aspect-ratio: 16 / 9;
+}
+
+.export-framing-frame.ratio-9-16 {
+  width: 196px;
+  aspect-ratio: 9 / 16;
+}
+
+.export-framing-frame video,
+.export-framing-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.export-sub-preview {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 14px;
+  background: rgba(17, 19, 21, 0.78);
+  color: #FFFFFF;
+  font-size: 11px;
+  line-height: 1.35;
+  padding: 5px 8px;
+  border-radius: 6px;
+  text-align: center;
+  pointer-events: none;
+}
+
+@media (max-width: 1024px) {
+  .clip-top-grid,
+  .clip-workspace-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .clip-steps-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .clip-results-grid,
+  .clip-inline-row {
+    grid-template-columns: 1fr;
+  }
+
+  .clip-steps-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .clip-selected-video {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .clip-thumb-box {
+    width: 100%;
+    height: 140px;
+  }
+}
